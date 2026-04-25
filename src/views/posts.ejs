@@ -2,59 +2,65 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Social Media - Post</title>
-  <!-- Importar Materialize CSS -->
+  <title>Social Media - Posts</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
-  <!-- Iconos de Google -->
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
 <body class="grey lighten-4">
-
-  <!-- Navbar -->
-  <nav>
-    <div class="nav-wrapper teal">
-      <a href="#!" class="brand-logo center">Social Media</a>
-    </div>
-  </nav>
+  <nav><div class="nav-wrapper teal"><a href="/" class="brand-logo center">Social Media</a></div></nav>
 
   <div class="container">
-    <h4 class="center-align">Bienvenido a Social Media</h4>
-
-    <div class="row">
-      <!-- Card del Post -->
-      <div class="col s12 m6 l4">
-        <div class="card">
-          <div class="card-image">
-            <img src="https://media.istockphoto.com/id/627795510/photo/example.jpg?s=612x612&w=0&k=20&c=lpUf5rjPVd6Kl_M6heqC8sUncR4FLmtsRzeYdTr5X_I=" alt="Imagen del post">
-          </div>
-          <div class="card-content">
-            <span class="card-title">Título del Post</span>
-            <p>
-              Este es un ejemplo de contenido del post. Aquí puedes escribir la descripción o texto relacionado.
-            </p>
-            <p>
-              <strong>Hashtags:</strong>  
-              <span class="chip">#ejemplo</span>
-              <span class="chip">#social</span>
-              <span class="chip">#media</span>
-              <span class="chip">#práctica</span>
-              <span class="chip">#nodejs</span>
-            </p>
-          </div>
-          <div class="card-action">
-            <div class="right">
-              <a href="#!" class="btn-flat"><i class="material-icons teal-text">edit</i></a>
-              <a href="#!" class="btn-flat"><i class="material-icons red-text">delete</i></a>
-            </div>
-            <span><strong>Autor:</strong> Juan Pérez</span>
-          </div>
-        </div>
+    <div class="row" style="margin-top: 20px;">
+      <div class="col s12 center-align">
+        <a href="/posts/new" class="btn waves-effect waves-light blue darken-2"><i class="material-icons left">add</i>Crear Post</a>
       </div>
     </div>
-  </div>
 
-  <!-- Importar Materialize JS -->
+    <div class="row">
+      <% if (posts.length === 0) { %>
+        <p class="center-align">No hay posts todavía. ¡Sé el primero en crear uno!</p>
+      <% } else { %>
+        <% posts.forEach(post => { %>
+          <div class="col s12 m6 l4">
+            <div class="card">
+              <% if (post.imageUrl) { %>
+                <div class="card-image">
+                  <img src="<%= post.imageUrl %>" alt="Imagen del post" style="height: 200px; object-fit: cover;">
+                </div>
+              <% } %>
+              <div class="card-content">
+                <span class="card-title"><strong><%= post.title %></strong></span>
+                <p><%= post.content %></p>
+                <br>
+                <p>
+                  <% if (post.hashtags && post.hashtags.length > 0) { %>
+                    <% post.hashtags.forEach(tag => { %>
+                      <span class="chip">#<%= tag %></span>
+                    <% }) %>
+                  <% } %>
+                </p>
+              </div>
+              <div class="card-action">
+                <a href="/posts/<%= post._id %>/edit" class="btn-flat" title="Editar"><i class="material-icons teal-text">edit</i></a>
+                
+                <form action="/posts/<%= post._id %>/delete" method="POST" style="display:inline;">
+                  <button type="submit" class="btn-flat" title="Eliminar" style="padding:0; background:none; border:none; cursor:pointer;" onclick="return confirm('¿Seguro que quieres eliminar este post?');">
+                    <i class="material-icons red-text">delete</i>
+                  </button>
+                </form>
+                
+                <span class="right" style="font-size: 0.85em; color: gray;">
+                  Autor: <%= post.user ? post.user.name : 'Anónimo' %>
+                </span>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 </body>
 </html>

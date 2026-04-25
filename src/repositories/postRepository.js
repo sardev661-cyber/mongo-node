@@ -9,13 +9,18 @@ class PostRepository {
         return await Post.find().populate("user");
     }
 
+    // Nuevo método para buscar un solo post (útil para editar)
+    async findById(postId) {
+        return await Post.findById(postId).populate("user");
+    }
+
     async findByUser(userId) {
         return await Post.find({ user: userId }).populate("user");
     }
 
     async update(postId, postData) {
-        return await Post.findByIdAndUpdate(postId, postData, { new: true });
-        // { new: true } => devuelve el post actualizado en vez del antiguo
+        // runValidators: true obliga a Mongoose a respetar el minLength y maxLength al actualizar
+        return await Post.findByIdAndUpdate(postId, postData, { new: true, runValidators: true });
     }
 
     async delete(postId) {
@@ -24,4 +29,3 @@ class PostRepository {
 }
 
 export default new PostRepository();
-

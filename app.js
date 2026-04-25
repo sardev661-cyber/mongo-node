@@ -23,7 +23,7 @@ app.set("views", path.join(__dirname, "src", "views"));
 // Middlewares
 app.use(express.urlencoded({ extended: true })); // Para leer datos de formularios
 app.use(express.json()); // Para leer JSON
-app.use(express.static(path.join(__dirname, "src", "public"))); // Archivos estáticos (css, js, imgs)
+app.use(express.static(path.join(__dirname, "public"))); // Archivos estáticos (css, js, imgs)
  
 // Uso de rutas
 app.use("/", homeRoutes);

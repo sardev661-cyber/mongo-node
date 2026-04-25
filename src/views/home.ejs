@@ -1,26 +1,37 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Social Media - Home</title>
-  <!-- Materialize CSS -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialHub - Home</title>
+  <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="container center-align" style="margin-top: 80px;">
+<body>
+  <nav>
+    <div class="container">
+      <div class="nav-brand">📱 SocialHub</div>
+      <div>
+        <a href="/">🏠 Home</a>
+        <a href="/posts">📰 Posts</a>
+        <a href="/posts/new">✏️ Crear Post</a>
+      </div>
+    </div>
+  </nav>
 
-  <h2 class="blue-text text-darken-2">Bienvenido a Social Media 🚀</h2>
-  <p class="flow-text">Conéctate, comparte y explora publicaciones</p>
+  <main class="container">
+    <div class="text-center mt-20 mb-20">
+      <h1>Bienvenido a SocialHub 🚀</h1>
+      <p>Comparte tus pensamientos con el mundo</p>
+    </div>
 
-  <div class="row" style="margin-top: 50px;">
-    <div class="col s12 m12">
-      <a href="/posts/" class="btn-large waves-effect waves-light blue darken-2">
-        <i class="material-icons left">image</i> Ver Pots
-      </a>
-    </div> 
-  </div>
+    <div class="flex-between" style="max-width: 500px; margin: 0 auto;">
+      <a href="/posts" class="btn btn-primary">📱 Ver Posts</a>
+      <a href="/posts/new" class="btn btn-secondary">✏️ Crear Post</a>
+    </div>
+  </main>
 
-  <!-- Materialize JS + icons -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <footer>
+    <p>&copy; 2026 SocialHub. Todos los derechos reservados.</p>
+  </footer>
 </body>
 </html>
